@@ -1,0 +1,58 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+import 'package:work_tracker/l10n/app_localizations.dart';
+import 'package:work_tracker/services/app_settings.dart';
+import 'package:work_tracker/services/locale_provider.dart';
+import 'package:work_tracker/services/serialization/initializer.dart';
+import 'package:work_tracker/services/theme_provider.dart';
+import 'package:work_tracker/utils/strings.dart';
+import 'package:work_tracker/screens/home.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+
+  await AppSettings.load();
+
+  Initializer.initSerializer();
+
+  runApp(const WorkTrackerApp());
+}
+
+class WorkTrackerApp extends StatelessWidget {
+  const WorkTrackerApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => LocaleProvider()),
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+      ],
+      child: Builder(
+        builder: (context) {
+          final localeProvider = Provider.of<LocaleProvider>(context);
+          final themeProvider = Provider.of<ThemeProvider>(context);
+
+          return MaterialApp(
+            onGenerateTitle: (context) => Strings.of(context).appName,
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            locale: localeProvider.locale,
+            themeMode: themeProvider.theme,
+            theme: ThemeData.light(useMaterial3: true),
+            darkTheme: ThemeData.dark(useMaterial3: true),
+            home: HomeWidget(localeProvider: localeProvider),
+            debugShowCheckedModeBanner: kDebugMode,
+          );
+        },
+      ),
+    );
+  }
+}

@@ -1,0 +1,12 @@
+{
+    "@@locale": "ru",
+    "appName": "Work Tracker",
+    "tab_calendar": "Календарь",
+    "tab_settings": "Настройки",
+    "setting_theme_title": "Тема",
+    "setting_theme_items_system": "Системная",
+    "setting_theme_items_light": "Светлая",
+    "setting_theme_items_dark": "Тёмная",
+    "setting_language_title": "Язык",
+    "particle_hours": "ч."
+}

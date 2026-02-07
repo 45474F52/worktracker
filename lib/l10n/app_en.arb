@@ -1,0 +1,12 @@
+{
+    "@@locale": "en",
+    "appName": "Work Tracker",
+    "tab_calendar": "Calendar",
+    "tab_settings": "Settings",
+    "setting_theme_title": "Theme",
+    "setting_theme_items_system": "System",
+    "setting_theme_items_light": "Light",
+    "setting_theme_items_dark": "Dark",
+    "setting_language_title": "Language",
+    "particle_hours": "h."
+}
